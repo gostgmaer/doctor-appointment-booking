@@ -1,0 +1,100 @@
+# ── Dependencies ────────────────────────────────────
+node_modules/
+**/node_modules/
+bower_components/
+**/bower_components/
+
+# ── Build outputs ────────────────────────────────────
+dist/
+**next/
+**/dist/
+build/
+**/build/
+out/
+**/out/
+
+# ── OS ───────────────────────────────────────────────
+.DS_Store
+**/.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ── Editors & IDEs ───────────────────────────────────
+.idea/
+**/.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+*.swp
+*.swo
+*~
+.settings/
+**/.settings/
+.classpath
+.project
+
+# ── Environment & secrets ─────────────────────────────
+.env
+**/.env
+.env.local
+**/.env.local
+.env.*.local
+**/.env.*.local
+.env.development
+**/.env.development
+.env.production
+**/.env.production
+.env.test
+**/.env.test
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+secrets/
+**/secrets/
+
+# ── Logs & runtime ────────────────────────────────────
+*.log
+**/*.log
+logs/
+**/logs/
+npm-debug.log*
+*.pid
+*.seed
+*.pid.lock
+
+# ── Test coverage ─────────────────────────────────────
+coverage/
+**/coverage/
+.nyc_output/
+**/.nyc_output/
+lcov.info
+**/lcov.info
+
+# ── Caches ────────────────────────────────────────────
+.cache/
+**/.cache/
+.turbo/
+**/.turbo/
+.parcel-cache/
+**/.parcel-cache/
+*.eslintcache
+
+# ── Misc ──────────────────────────────────────────────
+tmp/
+**/tmp/
+temp/
+**/temp/
+.tmp/
+**/.tmp/
+*.tmp
+*.bak
+*.orig
+*.rej

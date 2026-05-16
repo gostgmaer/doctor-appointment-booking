@@ -1,0 +1,48 @@
+version: '3.9'
+
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - doctor-booking-mongo:/data/db
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    ports:
+      - '3800:3800'
+    environment:
+      PORT: 3800
+      API_PREFIX: api/v1
+      MONGODB_URI: mongodb://mongodb:27017/doctor-booking
+      FRONTEND_URL: http://localhost:3001
+      CORS_ORIGINS: http://localhost:3001
+      AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:-replace-with-shared-auth-secret}
+      AUTH_JWT_ISSUER: ${AUTH_JWT_ISSUER:-}
+      AUTH_SERVICE_URL: ${AUTH_SERVICE_URL:-http://host.docker.internal:3100/api/v1/iam}
+      FILE_UPLOAD_SERVICE_URL: ${FILE_UPLOAD_SERVICE_URL:-http://host.docker.internal:4001/api/files}
+      ENABLE_SWAGGER: 'true'
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - '3001:3001'
+    environment:
+      PORT: 3001
+      NEXT_PUBLIC_BOOKING_API_URL: ${NEXT_PUBLIC_BOOKING_API_URL:-http://localhost:3800/api/v1}
+      NEXT_PUBLIC_AUTH_SERVICE_URL: ${NEXT_PUBLIC_AUTH_SERVICE_URL:-http://localhost:3100/api/v1/iam}
+
+volumes:
+  doctor-booking-mongo:
